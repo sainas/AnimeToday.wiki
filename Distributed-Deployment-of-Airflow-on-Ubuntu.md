@@ -33,10 +33,10 @@ sudo fuser -k 5000/tcp
 This will kill all process associated with port 5000
 
 ## Install PostgreSQL
-See [Wiki: Install PostgreSQL]()
+See [Wiki: Install PostgreSQL](https://github.com/sainas/AnimeToday/wiki/Install-PostgreSQL-on-Ubuntu)
 ## Install Celery
 ## Install RabbitMQ
-See [Wiki: Install RabbitMQ]()
+See [Wiki: Install RabbitMQ](https://github.com/sainas/AnimeToday/wiki/Install-RabbitMQ-on-Ubuntu)
 ## Airflow configuration
 change `airflow.cfg`
 
