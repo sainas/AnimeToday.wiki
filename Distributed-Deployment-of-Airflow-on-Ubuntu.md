@@ -5,6 +5,35 @@ Generally used
 pip install apache-airflow[celery,postgres,rabbitmq]
 ```
 See the [official website](https://airflow.apache.org/installation.html) for more details
+
+## Install PostgreSQL
+See [Wiki: Install PostgreSQL](https://github.com/sainas/AnimeToday/wiki/Install-PostgreSQL-on-Ubuntu)
+## Install Celery
+## Install RabbitMQ
+See [Wiki: Install RabbitMQ](https://github.com/sainas/AnimeToday/wiki/Install-RabbitMQ-on-Ubuntu)
+## Airflow configuration
+change `airflow.cfg`
+
+```
+executor = CeleryExecutor
+
+sql_alchemy_conn = postgresql+psycopg2://<your host>
+
+broker_url = amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
+
+result_backend =  amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
+```
+## Launch Airflow scheduler
+```
+# initialize the database
+airflow initdb
+
+# start the web server, default port is 8080
+airflow webserver -p 8080
+
+# start the scheduler
+airflow scheduler
+```
 ### Troubleshooting
 #### pendulum
 ```
@@ -31,24 +60,6 @@ export SLUGIFY_USES_TEXT_UNIDECODE=yes
 sudo fuser -k 5000/tcp
 ```
 This will kill all process associated with port 5000
-
-## Install PostgreSQL
-See [Wiki: Install PostgreSQL](https://github.com/sainas/AnimeToday/wiki/Install-PostgreSQL-on-Ubuntu)
-## Install Celery
-## Install RabbitMQ
-See [Wiki: Install RabbitMQ](https://github.com/sainas/AnimeToday/wiki/Install-RabbitMQ-on-Ubuntu)
-## Airflow configuration
-change `airflow.cfg`
-
-```
-executor = CeleryExecutor
-
-sql_alchemy_conn = postgresql+psycopg2://<your host>
-
-broker_url = amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
-
-result_backend =  amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
-```
 
 ## Set Airflow Workers
 ### Install Airflow on Worker nodes
