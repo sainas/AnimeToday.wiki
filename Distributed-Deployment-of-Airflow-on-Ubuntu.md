@@ -49,3 +49,28 @@ broker_url = amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
 
 result_backend =  amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
 ```
+
+## Set Airflow Workers
+### Install Airflow on Worker nodes
+pip install apache-airflow[celery,jdbc,password,postgres,rabbitmq,s3,ssh]
+
+### configuration
+change `airflow.cfg`
+```
+executor = CeleryExecutor
+
+sql_alchemy_conn = postgresql+psycopg2://<your host>
+
+broker_url = amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
+
+result_backend =  amqp://admin:rabbitmq@<your host>:5672/airflow-rabbitmq
+```
+## Launch worker
+```
+airflow worker
+```
+### Troubleshooting
+If tons of error show up continuously, try
+```
+pip uninstall librabbitmq
+```
