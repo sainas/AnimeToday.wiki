@@ -61,7 +61,7 @@ sudo fuser -k 5000/tcp
 ```
 This will kill all process associated with port 5000
 
-## Set Airflow Workers
+## Set Up Airflow Workers
 ### Install Airflow on Worker nodes
 pip install apache-airflow[celery,jdbc,password,postgres,rabbitmq,s3,ssh]
 
